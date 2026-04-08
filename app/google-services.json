@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "398220013183",
+    "project_id": "firefoxapp-39e85",
+    "storage_bucket": "firefoxapp-39e85.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:398220013183:android:5c94dc074fa22d35b2194a",
+        "android_client_info": {
+          "package_name": "com.deepseek.myapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB20BDI-x-dgE0ls9kSAMGKbuTM2d2orzs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
