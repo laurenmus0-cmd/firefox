@@ -11,6 +11,9 @@ import com.deepseek.myapp.screens.dashboard.DashboardScreen
 import com.deepseek.myapp.screens.login.LoginScreen
 import com.deepseek.myapp.screens.register.RegisterScreen
 import com.deepseek.myapp.screens.splashscreen.SplashScreen
+import com.deepseek.myapp.screens.demo.IntentScreen
+import com.deepseek.myapp.screens.products.AddProductScreen
+import com.deepseek.myapp.screens.products.ProductListScreen
 
 @Composable
 fun AppNavHost(
@@ -34,6 +37,15 @@ fun AppNavHost(
         }
         composable(ROUTE_SPLASH) {
             SplashScreen(navController)
+        }
+        composable(ROUTE_ADDPRODUCT) {
+            AddProductScreen(navController)
+        }
+        composable(ROUTE_MYINTENTS) {
+            IntentScreen(navController)
+        }
+        composable(ROUTE_PRODUCTSLIST) {
+            ProductListScreen(navController)
         }
 
     }

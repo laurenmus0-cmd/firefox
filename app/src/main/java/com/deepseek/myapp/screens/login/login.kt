@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -40,6 +41,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.deepseek.myapp.R
+import com.deepseek.myapp.data.AuthViewModel
 import com.deepseek.myapp.navigation.ROUTE_REGISTER
 
 @Composable
@@ -106,8 +108,10 @@ fun LoginScreen(navController: NavHostController){
             visualTransformation = PasswordVisualTransformation(),
         )
         Spacer(modifier = Modifier.height(20.dp))
+        val context= LocalContext.current
+        val myauth= AuthViewModel(navController,context)
         Button(
-            onClick = {},
+            onClick = {myauth.login(email,password)},
             modifier = Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color.Magenta,

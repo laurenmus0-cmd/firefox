@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.ExitToApp
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
@@ -28,16 +30,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.deepseek.myapp.data.AuthViewModel
+import com.deepseek.myapp.navigation.ROUTE_ADDPRODUCT
+import com.deepseek.myapp.navigation.ROUTE_MYINTENTS
+import com.deepseek.myapp.navigation.ROUTE_PRODUCTSLIST
 import com.deepseek.myapp.screens.Homescreen.HomeCard
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DashboardScreen(navController: NavHostController){
+    val context= LocalContext.current
+    val myauth= AuthViewModel(navController,context)
     Scaffold(
         //topbar
         topBar = {
@@ -55,6 +64,13 @@ fun DashboardScreen(navController: NavHostController){
                     IconButton(onClick = {}) {
                         Icon(Icons.Default.Person,
                             contentDescription = "icon")
+                    }//logout
+                    IconButton(onClick = { myauth.logout()}){
+                        Icon(
+                            Icons.Default.ExitToApp,
+                            contentDescription = "close icon"
+
+                        )
                     }
                 }
             )
@@ -97,7 +113,7 @@ fun DashboardScreen(navController: NavHostController){
         },
         //floating action button
         floatingActionButton = {
-            FloatingActionButton(onClick = {}) {
+            FloatingActionButton(onClick = {navController.navigate(ROUTE_ADDPRODUCT)}) {
                 Icon(Icons.Default.Add, contentDescription = "add icon")
             }
         }
@@ -110,14 +126,23 @@ fun DashboardScreen(navController: NavHostController){
             horizontalAlignment = Alignment.CenterHorizontally
 
         ) {
-            Row() {
-                HomeCard(title = "ADD Product", background = Color.Blue)
+            Row {
+                HomeCard(title = "ADD Product", background = Color.Blue, onClick = {navController.navigate(ROUTE_ADDPRODUCT)})
 
-                HomeCard(title = "Update Product", background = Color.Magenta)
+                HomeCard(title = "Update Product", background = Color.Magenta, onClick = {})
             }
-            Row() {
-                HomeCard(title = "Product list", background = Color.Gray)
-                HomeCard(title = "delete product", background = Color.Red)
+            Row {
+                HomeCard(title = "Product list", background = Color.Gray, onClick = {})
+                HomeCard(title = "delete product", background = Color.Red, onClick = {})
+            }
+            Row {
+                HomeCard(title = "Product list", background = Color.Gray, onClick = {navController.navigate(
+                    ROUTE_PRODUCTSLIST)
+                })
+                HomeCard(title = "myintents", background = Color.Red, onClick = {navController.navigate(
+                    ROUTE_MYINTENTS
+                )})
+
             }
 
         }
